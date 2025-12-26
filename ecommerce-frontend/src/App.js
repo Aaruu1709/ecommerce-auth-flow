@@ -9,12 +9,14 @@ import Unauthorized from "./pages/Unauthorized";
 import Cart from "./pages/Cart";
 import Profile from "./pages/Profile";
 import ProductDetails from "./pages/ProductDetails";
+import Register from "./pages/Register";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Navbar />
       <Routes>
+        <Route path="/register" element={<Register/>}/>
         <Route path="/login" element={<Login />} />
         <Route path="/" element={<Products />} />
         <Route path="/products/:id" element={<ProductDetails />} />

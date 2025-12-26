@@ -1,15 +1,18 @@
 import { useState } from "react";
 import api from "../api/axios";
 import { useAuth } from "../auth/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
   const [data, setData] = useState({ email:"", password:"" });
   const { login } = useAuth();
+  const navigate=useNavigate();
 
   const submit = async e => {
     e.preventDefault();
     const res = await api.post("/auth/login", data);
     login(res.data.token);
+    navigate("/")
   };
 
   return (

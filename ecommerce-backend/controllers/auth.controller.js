@@ -5,6 +5,9 @@ import jwt from "jsonwebtoken";
 export const register = async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
+    if(!name || !email || !password){
+      return res.status(400).json({message:"All fileds are requires"});
+    }
 
     const exists = await User.findOne({ email });
     if (exists) return res.status(400).json({ message: "Email already exists" });

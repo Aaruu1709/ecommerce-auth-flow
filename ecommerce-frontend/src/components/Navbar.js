@@ -13,8 +13,19 @@ export default function Navbar() {
         {user?.role !== "user" && <Link to="/admin">Admin</Link>}
       </div>
       <div>
-        {user ? <button className="btn secondary" onClick={logout}>Logout</button> : <Link to="/login">Login</Link>}
-      </div>
+  {user ? (
+    <button className="btn secondary" onClick={logout}>
+      Logout
+    </button>
+  ) : (
+    <>
+      <Link to="/login">Login</Link>
+      <Link to="/register" style={{ marginLeft: "10px" }}>
+        Register
+      </Link>
+    </>
+  )}
+</div>
     </nav>
   );
 }
